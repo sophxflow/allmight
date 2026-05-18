@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMES — COACHING PORTAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#02040A;--card:#05080F;--card2:#080C16;
+  --border:#101828;--text:#E8F0FF;--sub:#304060;
+  --blue:#1040E0;--blue2:#2060FF;--blue3:#80A8FF;
+  --red:#D01020;--red2:#F02030;--red3:#FF6070;
+  --gold:#E8C020;--gold2:#FFD840;--white:#F0F4FF;
+  --dim:#030508;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;overflow-x:hidden;min-height:100vh}
+
+/* LOADER — hero debut, rising from zero */
+#loader{position:fixed;inset:0;z-index:9999;background:#010208;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease}
+#loader.out{opacity:0;pointer-events:none}
+.ld-rays{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ld-rays svg{width:100%;height:100%;opacity:0;animation:raysIn 1s .8s forwards}
+@keyframes raysIn{to{opacity:1}}
+.ld-debut{font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,4vw,22px);letter-spacing:10px;color:var(--blue3);text-align:center;animation:debutIn .5s forwards}
+@keyframes debutIn{from{opacity:0;letter-spacing:4px}to{opacity:1;letter-spacing:10px}}
+.ld-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,16vw,92px);letter-spacing:6px;color:var(--white);text-align:center;margin-top:4px;text-shadow:0 0 40px rgba(32,96,255,0.6),0 0 80px rgba(208,16,32,0.2);animation:namePower 2s ease-in-out infinite}
+@keyframes namePower{0%,100%{text-shadow:0 0 40px rgba(32,96,255,0.6)}50%{text-shadow:0 0 80px rgba(32,96,255,0.9),0 0 140px rgba(32,96,255,0.3)}}
+.ld-plus{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,7vw,48px);letter-spacing:6px;text-align:center;margin-top:4px;animation:ultraPulse .6s ease-in-out infinite alternate}
+@keyframes ultraPulse{from{color:var(--blue2);text-shadow:0 0 20px rgba(32,96,255,0.5)}to{color:var(--gold2);text-shadow:0 0 30px rgba(232,192,32,0.7)}}
+.ld-bar-wrap{width:240px;height:5px;background:#0A1020;margin-top:28px;overflow:hidden}
+.ld-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--white),var(--red2));animation:ldBar 2.2s cubic-bezier(.16,1,.3,1) .3s forwards;box-shadow:0 0 10px var(--blue2)}
+@keyframes ldBar{to{width:100%}}
+.ld-pct{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gold2);letter-spacing:4px;margin-top:8px;text-align:center}
+.ld-rank{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:5px;color:var(--sub);text-align:center;margin-top:6px;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* HERO AURA */
+.hero-aura{position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(ellipse at 50% 20%,rgba(32,96,255,0.06) 0%,transparent 50%),
+radial-gradient(ellipse at 20% 80%,rgba(208,16,32,0.04) 0%,transparent 40%)}
+
+/* STAR PARTICLES */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:var(--blue3);border-radius:50%;animation:twinkle var(--d,3s) var(--delay,0s) ease-in-out infinite;opacity:0}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:0.6;transform:scale(1)}}
+
+header{position:relative;z-index:10;border-bottom:4px solid var(--blue2)}
+.h-top{background:rgba(2,4,10,0.98);padding:8px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub)}
+.h-number1{color:var(--gold2);display:flex;align-items:center;gap:6px}
+.h-dot{width:6px;height:6px;background:var(--blue2);border-radius:50%;box-shadow:0 0 6px var(--blue2);animation:blink 1.5s infinite}
+.hero-block{background:linear-gradient(170deg,rgba(2,4,10,0.98) 40%,rgba(16,32,80,0.6) 100%);padding:22px 16px;position:relative;overflow:hidden}
+.hero-block::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red2),var(--white),var(--blue2),var(--white),var(--red2))}
+.rank-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--bg);font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:5px;padding:5px 14px;margin-bottom:12px}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(62px,19vw,108px);line-height:.82;letter-spacing:4px;color:var(--white);text-shadow:0 0 30px rgba(32,96,255,0.4),3px 3px 0 rgba(208,16,32,0.2)}
+.hero-plus{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--blue3);margin-top:4px}
+.hero-class{font-size:14px;font-weight:900;letter-spacing:3px;color:var(--red2);margin-top:4px;text-transform:uppercase}
+
+/* HERO RANKING BARS */
+.ranking-section{padding:14px 16px;background:rgba(2,4,10,0.98);border-top:1px solid var(--border)}
+.rs-label{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--sub);margin-bottom:10px;display:flex;justify-content:space-between}
+.rs-label span{color:var(--gold2)}
+.rank-bars{display:flex;flex-direction:column;gap:6px}
+.rb-row{display:flex;align-items:center;gap:10px}
+.rb-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;color:var(--sub);width:80px;flex-shrink:0;text-transform:uppercase}
+.rb-track{flex:1;height:6px;background:var(--dim);overflow:hidden}
+.rb-fill{height:100%;animation:rbFill 2s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes rbFill{from{width:0}to{width:var(--w)}}
+.rb-grade{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gold2);width:28px;text-align:right}
+
+.tabs{display:flex;overflow-x:auto;background:var(--dim);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100}
+.tab{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;color:var(--sub);padding:12px 16px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;transition:color .2s}
+.tab.on{color:var(--white);border-color:var(--blue2)}
+.tab-panel{display:none;padding:16px;animation:heroIn .3s cubic-bezier(.16,1,.3,1) forwards}
+.tab-panel.on{display:block}
+@keyframes heroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-bottom:14px}
+.sc{background:var(--card);padding:13px 6px;text-align:center;border-top:2px solid var(--blue2)}
+.sc:nth-child(2){border-color:var(--red2)}
+.sc:nth-child(3){border-color:var(--gold)}
+.sc-n{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--blue3)}
+.sc:nth-child(2) .sc-n{color:var(--red3)}
+.sc:nth-child(3) .sc-n{color:var(--gold2)}
+.sc-l{font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+
+.coach-note{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--blue2);padding:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.coach-note::after{content:'No.1';position:absolute;bottom:-8px;right:8px;font-family:'Bebas Neue',sans-serif;font-size:48px;color:rgba(32,96,255,0.05);letter-spacing:2px}
+.cn-lbl{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--blue3);margin-bottom:8px}
+.cn-text{font-size:14px;color:var(--sub);line-height:1.7}
+.cn-text strong{color:var(--text)}
+
+.training-block{background:var(--card);border:1px solid var(--border);margin-bottom:10px;overflow:hidden}
+.tb-h{background:var(--card2);padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;border-top:3px solid var(--blue2)}
+.tb-n{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px}
+.tb-badge{background:var(--red2);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:2px;padding:3px 8px}
+.ex{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--dim)}
+.ex:last-child{border-bottom:none}
+.ex-chk{width:18px;height:18px;border:2px solid var(--border);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all .15s}
+.ex-chk.done{background:var(--blue2);border-color:var(--blue2);color:var(--white);box-shadow:0 0 8px rgba(32,96,255,0.4)}
+.ex-name{flex:1;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.ex-sets{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--blue3);letter-spacing:2px}
+.ex-note{font-size:10px;color:var(--sub);margin-top:2px;font-weight:400;text-transform:none}
+
+.macro-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-bottom:14px}
+.mc{background:var(--card);padding:12px 6px;text-align:center;border-top:2px solid var(--blue2)}
+.mc:nth-child(2){border-color:var(--red2)}
+.mc:nth-child(3){border-color:var(--gold)}
+.mc-n{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--blue3)}
+.mc:nth-child(2) .mc-n{color:var(--red3)}
+.mc:nth-child(3) .mc-n{color:var(--gold2)}
+.mc-l{font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+
+.recipe{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--blue2);margin-bottom:12px}
+.rh{padding:14px;border-bottom:1px solid var(--border);background:var(--card2)}
+.rh-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--white)}
+.rh-macros{display:flex;gap:12px;margin-top:8px}
+.rm{display:flex;flex-direction:column}
+.rm-n{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--blue3)}
+.rm-l{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--sub)}
+.rb{padding:14px;font-size:12px;color:var(--sub);line-height:1.75}
+.ri{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--dim);color:var(--text)}
+
+.ci-block{margin-bottom:16px}
+.ci-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:8px}
+.ci-score{color:var(--gold2)}
+.ci-slider{width:100%;appearance:none;height:4px;background:var(--dim);outline:none}
+.ci-slider::-webkit-slider-thumb{appearance:none;width:16px;height:16px;background:var(--blue2);cursor:pointer;box-shadow:0 0 8px rgba(32,96,255,0.5)}
+.ci-area{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:14px;padding:12px;resize:none;outline:none;min-height:80px}
+.btn-sub{width:100%;background:linear-gradient(135deg,var(--blue2),var(--red2));color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:6px;padding:16px;border:none;cursor:pointer;margin-top:14px;transition:opacity .2s}
+.btn-sub:hover{opacity:0.85}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="ld-rays">
+    <svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs><radialGradient id="rg" cx="50%" cy="40%"><stop offset="0%" stop-color="rgba(32,96,255,0.15)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+      <circle cx="200" cy="280" r="300" fill="url(#rg)"/>
+      <line x1="200" y1="280" x2="200" y2="-100" stroke="rgba(32,96,255,0.06)" stroke-width="40"/>
+      <line x1="200" y1="280" x2="500" y2="100" stroke="rgba(208,16,32,0.04)" stroke-width="30"/>
+      <line x1="200" y1="280" x2="-100" y2="100" stroke="rgba(208,16,32,0.04)" stroke-width="30"/>
+    </svg>
+  </div>
+  <div class="ld-debut">★ HERO DEBUT · SHONUFFCALEB COACHING ★</div>
+  <div class="ld-name">JAMES</div>
+  <div class="ld-plus">PLUS ULTRA!</div>
+  <div class="ld-bar-wrap"><div class="ld-bar"></div></div>
+  <div class="ld-pct" id="ldPct">0%</div>
+  <div class="ld-rank">LOADING HERO STATS...</div>
+</div>
+
+<div class="hero-aura"></div>
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="h-top">
+    <div class="h-number1"><div class="h-dot"></div>★ NO.1 PROGRAMME · JAMES · BOSTON MA</div>
+    <div>PHASE 02 · WEEK 05 · MUSCLE BUILD</div>
+  </div>
+  <div class="hero-block">
+    <div class="rank-badge">★ HERO PROGRAMME · PLUS ULTRA CLASS ★</div>
+    <div class="hero-name">JAMES</div>
+    <div class="hero-plus">PLUS ULTRA!</div>
+    <div class="hero-class">Muscle Build · 5 Days · Phase 02 · Week 05</div>
+  </div>
+  <div class="ranking-section">
+    <div class="rs-label"><span>HERO STATS</span><span style="color:var(--gold2)">RISING</span></div>
+    <div class="rank-bars">
+      <div class="rb-row"><div class="rb-name">Power</div><div class="rb-track"><div class="rb-fill" style="--w:88%;background:linear-gradient(90deg,var(--blue2),var(--blue3))"></div></div><div class="rb-grade">A</div></div>
+      <div class="rb-row"><div class="rb-name">Speed</div><div class="rb-track"><div class="rb-fill" style="--w:78%;background:linear-gradient(90deg,var(--blue2),var(--blue3))"></div></div><div class="rb-grade">B</div></div>
+      <div class="rb-row"><div class="rb-name">Technique</div><div class="rb-track"><div class="rb-fill" style="--w:82%;background:linear-gradient(90deg,var(--red2),var(--red3))"></div></div><div class="rb-grade">B+</div></div>
+      <div class="rb-row"><div class="rb-name">Recovery</div><div class="rb-track"><div class="rb-fill" style="--w:90%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></div></div><div class="rb-grade">A</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab on" onclick="sw(this,'home')">★ HOME</div>
+  <div class="tab" onclick="sw(this,'training')">TRAINING</div>
+  <div class="tab" onclick="sw(this,'nutrition')">FUEL</div>
+  <div class="tab" onclick="sw(this,'recipes')">RECIPES</div>
+  <div class="tab" onclick="sw(this,'checkin')">CHECK-IN</div>
+</div>
+
+<div id="home" class="tab-panel on">
+  <div class="stat-row">
+    <div class="sc"><div class="sc-n">15</div><div class="sc-l">STREAK</div></div>
+    <div class="sc"><div class="sc-n">48</div><div class="sc-l">SESSIONS</div></div>
+    <div class="sc"><div class="sc-n">+9kg</div><div class="sc-l">GAINED</div></div>
+    <div class="sc"><div class="sc-n">7</div><div class="sc-l">WKS LEFT</div></div>
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">★ CALEB TRANSMISSION</div>
+    <div class="cn-text">James — <strong>9kg of muscle in Phase 01 and 02 combined.</strong> The data is real. The work is showing. This week we push the rep ranges up on all accessory movements. PLUS ULTRA. That means your best, not your comfortable.</div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-top:2px solid var(--gold);padding:14px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:4px;color:var(--gold2);margin-bottom:2px">★ WEEK 5 MISSION</div>
+    <div style="font-size:13px;color:var(--sub)"><span style="color:var(--blue3)">★</span> 5 sessions — no skipping</div>
+    <div style="font-size:13px;color:var(--sub)"><span style="color:var(--red3)">★</span> 2,800 calories — clean surplus</div>
+    <div style="font-size:13px;color:var(--sub)"><span style="color:var(--gold2)">★</span> 200g protein — number one priority</div>
+  </div>
+</div>
+
+<div id="training" class="tab-panel">
+  <div class="training-block">
+    <div class="tb-h"><div><div class="tb-n">TUESDAY — PUSH (CHEST/SHOULDERS)</div><div style="font-size:9px;color:var(--sub);letter-spacing:2px;margin-top:2px">Hero training · smash PRs</div></div><div class="tb-badge">TODAY</div></div>
+    <div class="ex"><div class="ex-chk done">✓</div><div><div class="ex-name">Flat Barbell Bench Press</div><div class="ex-note">Explosive up, 3s down. Champion technique.</div></div><div style="text-align:right"><div class="ex-sets">5×5</div><div style="font-size:9px;color:var(--sub)">@95kg</div></div></div>
+    <div class="ex"><div class="ex-chk done">✓</div><div><div class="ex-name">Incline DB Press</div><div class="ex-note">Full stretch at bottom — upper chest focus</div></div><div style="text-align:right"><div class="ex-sets">4×10</div><div style="font-size:9px;color:var(--sub)">@30kg</div></div></div>
+    <div class="ex"><div class="ex-chk"></div><div><div class="ex-name">Seated DB Overhead Press</div><div class="ex-note">Full lockout — no half reps</div></div><div style="text-align:right"><div class="ex-sets">4×10</div><div style="font-size:9px;color:var(--sub)">@22kg</div></div></div>
+    <div class="ex"><div class="ex-chk"></div><div><div class="ex-name">Lateral Raise + Front Raise</div><div class="ex-note">Slow. Controlled. Lead with elbow.</div></div><div style="text-align:right"><div class="ex-sets">4×15</div></div></div>
+    <div class="ex"><div class="ex-chk"></div><div><div class="ex-name">Tricep Pushdown + Overhead Ext</div><div class="ex-note">Superset. 30 sec rest. Full extension.</div></div><div style="text-align:right"><div class="ex-sets">3×15</div></div></div>
+  </div>
+</div>
+
+<div id="nutrition" class="tab-panel">
+  <div class="macro-row">
+    <div class="mc"><div class="mc-n">2,800</div><div class="mc-l">CALORIES</div></div>
+    <div class="mc"><div class="mc-n">200g</div><div class="mc-l">PROTEIN</div></div>
+    <div class="mc"><div class="mc-n">300g</div><div class="mc-l">CARBS</div></div>
+    <div class="mc"><div class="mc-n">82g</div><div class="mc-l">FAT</div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--blue2);padding:12px 14px;display:flex;justify-content:space-between"><div><div style="font-size:14px;font-weight:700;text-transform:uppercase">Pre-Training</div><div style="font-size:11px;color:var(--sub);margin-top:2px">Oats, 4 eggs, banana, creatine 5g</div></div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--blue3)">7AM</div></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--red2);padding:12px 14px;display:flex;justify-content:space-between"><div><div style="font-size:14px;font-weight:700;text-transform:uppercase">Post-Training</div><div style="font-size:11px;color:var(--sub);margin-top:2px">Rice, chicken breast, fast carbs</div></div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red3)">11AM</div></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);padding:12px 14px;display:flex;justify-content:space-between"><div><div style="font-size:14px;font-weight:700;text-transform:uppercase">Lunch</div><div style="font-size:11px;color:var(--sub);margin-top:2px">Beef, potatoes, greens, olive oil</div></div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold2)">2PM</div></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--sub);padding:12px 14px;display:flex;justify-content:space-between"><div><div style="font-size:14px;font-weight:700;text-transform:uppercase">Dinner</div><div style="font-size:11px;color:var(--sub);margin-top:2px">Salmon, sweet potato, broccoli</div></div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--sub)">8PM</div></div>
+  </div>
+</div>
+
+<div id="recipes" class="tab-panel">
+  <div class="recipe">
+    <div class="rh">
+      <div class="rh-name">PLUS ULTRA PROTEIN BOWL</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);margin-top:4px">HERO BUILD · 760 KCAL · MUSCLE PROTOCOL</div>
+      <div class="rh-macros">
+        <div class="rm"><div class="rm-n">68g</div><div class="rm-l">Protein</div></div>
+        <div class="rm"><div class="rm-n" style="color:var(--gold2)">78g</div><div class="rm-l">Carbs</div></div>
+        <div class="rm"><div class="rm-n" style="color:var(--sub)">20g</div><div class="rm-l">Fat</div></div>
+      </div>
+    </div>
+    <div class="rb">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);margin-bottom:8px">INGREDIENTS</div>
+      <div class="ri"><span>Chicken breast (grilled)</span><span style="color:var(--sub)">250g</span></div>
+      <div class="ri"><span>White rice (cooked)</span><span style="color:var(--sub)">200g</span></div>
+      <div class="ri"><span>Mixed vegetables (roasted)</span><span style="color:var(--sub)">200g</span></div>
+      <div class="ri"><span>Teriyaki-style sauce, sesame</span><span style="color:var(--sub)">2 tbsp, sprinkle</span></div>
+      <div style="margin-top:10px">Grill chicken with salt and garlic powder 6 minutes each side. Rice. Roasted veg. Sauce over everything. Consistent. High protein. The hero way to eat — no unnecessary complexity, just results.</div>
+    </div>
+  </div>
+</div>
+
+<div id="checkin" class="tab-panel">
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;color:var(--white);margin-bottom:4px">★ WEEK 5 CHECK-IN</div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);margin-bottom:22px">CALEB READS EVERY SUBMISSION · PLUS ULTRA</div>
+  <div class="ci-block"><div class="ci-lbl">TRAINING QUALITY <span class="ci-score" id="j1">8</span></div><input type="range" class="ci-slider" min="1" max="10" value="8" oninput="document.getElementById('j1').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">NUTRITION ADHERENCE <span class="ci-score" id="j2">9</span></div><input type="range" class="ci-slider" min="1" max="10" value="9" oninput="document.getElementById('j2').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">SLEEP QUALITY <span class="ci-score" id="j3">7</span></div><input type="range" class="ci-slider" min="1" max="10" value="7" oninput="document.getElementById('j3').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">ENERGY LEVELS <span class="ci-score" id="j4">8</span></div><input type="range" class="ci-slider" min="1" max="10" value="8" oninput="document.getElementById('j4').textContent=this.value"></div>
+  <textarea class="ci-area" style="margin-top:10px" placeholder="Tell Caleb how the week went. The more detail he has, the sharper your programme gets..."></textarea>
+  <button class="btn-sub">★ PLUS ULTRA — SUBMIT ★</button>
+</div>
+
+<script>
+// STAR FIELD
+const sf=document.getElementById('stars');
+for(let i=0;i<40;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--d',2+Math.random()*4+'s');s.style.setProperty('--delay',Math.random()*3+'s');sf.appendChild(s);}
+
+let p=0;const pe=document.getElementById('ldPct');
+const iv=setInterval(()=>{p+=Math.random()*10+4;if(p>=100){p=100;clearInterval(iv);setTimeout(()=>document.getElementById('loader').classList.add('out'),600);}pe.textContent=Math.floor(p)+'%';},120);
+function sw(el,id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));el.classList.add('on');document.getElementById(id).classList.add('on');}
+document.querySelectorAll('.ex-chk').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('done');c.textContent=c.classList.contains('done')?'✓':'';}));
+</script>
+</body>
+</html>
